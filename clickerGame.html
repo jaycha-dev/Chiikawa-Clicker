@@ -7,15 +7,36 @@
     </head>
     <body>
         <div id="container">
-            <div id="UI">
-                <h1>Chiikawa Clicker</h1>
-                <p>Click the Chiikawa</p>
-                <button id="upgrade">Upgrade (10)</button>
-                <button id="change">Change Chiikawa</button>
-                <p id="boost">Shills/Click: 1</p>
-                <p id="score">Shillings: 0</p>
+            <div id="leftSide">
+                <div id="UI">
+                    <h1>Chiikawa Clicker</h1>
+                    <p>Click the Chiikawa</p>
+                    <button id="click-upgrade">Upgrade (10)</button>
+                    <button id="change">Change Chiikawa</button>
+                    <p id="boost">Shills/Click: 1</p>
+                    <p id="score">Shillings: 0</p>
+                </div>
+                <img src="Chiikawas/Chii+button.webp" alt="Description of image" id="chiikawa">
             </div>
-            <img src="Chiikawas/Chii+button.webp" alt="Description of image" id="chiikawa">
+            <div id="shop">
+                <h1>Shop</h1>
+                <div class="upgrade-store" id="unlock-chiikawa">
+                    <p>unlock chiikawas</p>
+                </div>
+                <h3 id="passive-income">Passive income: </h3>
+                <div class="upgrade-store">
+                    <p>Weeding</p>
+                    <button class="buy-upgrade" data-upgrade="weeding">Buy (50)</button>
+                </div>
+                <div class="upgrade-store">
+                    <p>Ramen</p>
+                    <button class="buy-upgrade" data-upgrade="ramen">Buy (150)</button>
+                </div>
+                <div class="upgrade-store">
+                    <p>Hunting</p>
+                    <button class="buy-upgrade" data-upgrade="hunting">Buy (500)</button>
+                </div>
+            </div>
         </div>
     </body>
 </html>
