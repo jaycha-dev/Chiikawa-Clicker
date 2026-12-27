@@ -11,7 +11,7 @@ let upgradeCost = 10
 const characters = [
     { src: "Chiikawas/Chii+button.webp", name: "Chiikawa" },
     { src: "Chiikawas/usagi+button.webp", name: "Usagi" },
-    { src: "Chiikawas/hachi+button.webp", name: "Hachiware" }
+    { src: "Chiikawas/hachi+button.png", name: "Hachiware" }
 ]
 let characterIndex = 0
 
