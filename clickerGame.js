@@ -2,18 +2,70 @@ const chiikawa = document.getElementById("chiikawa")
 const scoreDisplay = document.getElementById("score")
 const boostDisplay = document.getElementById("boost")
 const upgradeButton = document.getElementById("click-upgrade")
-const changeButton = document.getElementById("change")
+const characterShop = document.getElementById("unlock-chiikawa")
+const numWeeders = document.getElementById("numWeeders")
+const numChefs = document.getElementById("numChefs")
+const numHunters = document.getElementById("numHunters")
 
 let score = 0
 let pointsPerClick = 1
 let upgradeCost = 10
 
 const characters = [
-    { src: "Chiikawas/Chii+button.webp", name: "Chiikawa" },
-    { src: "Chiikawas/usagi+button.webp", name: "Usagi" },
-    { src: "Chiikawas/hachi+button.png", name: "Hachiware" }
+    { src: "Chiikawas/Chii+button.webp", name: "Chiikawa", cost: 0 },
+    { src: "Chiikawas/usagi+button.webp", name: "Usagi", cost: 100 },
+    { src: "Chiikawas/hachi+button.png", name: "Hachiware", cost: 250 }
 ]
+const unlockedCharacters = [0]
 let characterIndex = 0
+
+function equipCharacter(index) {
+    characterIndex = index
+    const character = characters[index]
+    chiikawa.src = character.src
+    chiikawa.alt = character.name
+    renderCharacterShop()
+}
+
+function renderCharacterShop() {
+    characterShop.replaceChildren()
+
+    characters.forEach((character, index) => {
+        const item = document.createElement("div")
+        item.className = "character-store-item"
+
+        const name = document.createElement("p")
+        name.textContent = character.name
+
+        const button = document.createElement("button")
+        const isUnlocked = unlockedCharacters.includes(index)
+
+        if (!isUnlocked) {
+            button.textContent = `Buy (${character.cost})`
+            button.addEventListener("click", function () {
+                if (score < character.cost) {
+                    return
+                }
+
+                score -= character.cost
+                unlockedCharacters.push(index)
+                updateScore()
+                equipCharacter(index)
+            })
+        } else if (characterIndex === index) {
+            button.textContent = "Equipped"
+            button.disabled = true
+        } else {
+            button.textContent = "Equip"
+            button.addEventListener("click", function () {
+                equipCharacter(index)
+            })
+        }
+
+        item.append(name, button)
+        characterShop.append(item)
+    })
+}
 
 function updateScore() {
     scoreDisplay.textContent = `Shillings: ${score}`
@@ -40,19 +92,21 @@ upgradeButton.addEventListener("click", function () {
     updatePointsPerClick()
 })
 
-changeButton.addEventListener("click", function () {
-    characterIndex = (characterIndex + 1) % characters.length
-    const character = characters[characterIndex]
-    chiikawa.src = character.src
-    chiikawa.alt = character.name
-})
+
+
+renderCharacterShop()
 
 const passiveIncomeDisplay = document.getElementById("passive-income")
 
 const passiveUpgrades = {
-    weeding: {cost: 50, income: 1, owned: 0},
-    ramen: {cost: 150, income: 5, owned: 0},
-    hunting: {cost: 50, income: 50, owned: 0}
+    weeding: {cost: 50, income: 5, owned: 0},
+    ramen: {cost: 150, income: 25, owned: 0},
+    hunting: {cost: 500, income: 100, owned: 0}
+}
+function updatePassiveUpgradeCounts() {
+    numWeeders.textContent = `Weeders: ${passiveUpgrades.weeding.owned}`
+    numChefs.textContent = `Ramen chefs: ${passiveUpgrades.ramen.owned}`
+    numHunters.textContent = `Hunters: ${passiveUpgrades.hunting.owned}`
 }
 
 function getPassiveIncome(){
@@ -60,8 +114,11 @@ function getPassiveIncome(){
 }
 function updatePassiveIncome() {
     passiveIncomeDisplay.textContent =
-        `Passive income: ${getPassiveIncome()}/sec`
+        `Job income: ${getPassiveIncome()}/sec`
+    
 }
+
+updatePassiveUpgradeCounts()
 
 document.querySelectorAll(".buy-upgrade").forEach(button => {
     const upgradeName = button.dataset.upgrade
@@ -80,6 +137,7 @@ document.querySelectorAll(".buy-upgrade").forEach(button => {
 
         updateScore()
         updatePassiveIncome()
+        updatePassiveUpgradeCounts()
     })
 })
 
