@@ -8,13 +8,40 @@ const numChefs = document.getElementById("numChefs")
 const numHunters = document.getElementById("numHunters")
 
 let score = 0
-let pointsPerClick = 1
+let pointsPerClick = 1 
 let upgradeCost = 10
 
 const characters = [
-    { src: "Chiikawas/Chii+button.webp", name: "Chiikawa", cost: 0 },
-    { src: "Chiikawas/usagi+button.webp", name: "Usagi", cost: 100 },
-    { src: "Chiikawas/hachi+button.png", name: "Hachiware", cost: 250 }
+    { 
+        src: "Chiikawas/Chii+button.png", 
+        name: "Chiikawa", 
+        cost: 0, 
+        theme: {
+            primary: "#f7adbb",
+            background: "#fff5fa",
+            accent: "#ffffff"
+        }
+    },
+    { 
+        src: "Chiikawas/usagi+button.png", 
+        name: "Usagi", 
+        cost: 100,
+        theme: {
+            primary: "#f4d166",
+            background: "#fffae9",
+            accent: "#ffffff"
+        }
+    },
+    { 
+        src: "Chiikawas/hachi+button.png", 
+        name: "Hachiware", 
+        cost: 250,
+        theme: {
+            primary: "#64cced",
+            background: "#e7f8ff",
+            accent: "#ffffff"
+        }
+    }
 ]
 const unlockedCharacters = [0]
 let characterIndex = 0
@@ -24,6 +51,11 @@ function equipCharacter(index) {
     const character = characters[index]
     chiikawa.src = character.src
     chiikawa.alt = character.name
+
+    const root = document.documentElement
+    root.style.setProperty("--theme-primary", character.theme.primary)
+    root.style.setProperty("--theme-background", character.theme.background)
+    root.style.setProperty("--theme-accent", character.theme.accent)
     renderCharacterShop()
 }
 
@@ -94,15 +126,15 @@ upgradeButton.addEventListener("click", function () {
 
 
 
-renderCharacterShop()
+equipCharacter(0)
 
 const passiveIncomeDisplay = document.getElementById("passive-income")
 
 const passiveUpgrades = {
-    weeding: {cost: 50, income: 5, owned: 0},
-    ramen: {cost: 150, income: 25, owned: 0},
-    hunting: {cost: 500, income: 100, owned: 0}
-}
+    weeding: {cost: 50, income: 1, owned: 0},
+    ramen: {cost: 150, income: 5, owned: 0},
+    hunting: {cost: 500, income: 25, owned: 0}
+} 
 function updatePassiveUpgradeCounts() {
     numWeeders.textContent = `Weeders: ${passiveUpgrades.weeding.owned}`
     numChefs.textContent = `Ramen chefs: ${passiveUpgrades.ramen.owned}`

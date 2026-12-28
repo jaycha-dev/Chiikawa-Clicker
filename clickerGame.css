@@ -1,6 +1,25 @@
+.unkempt-regular {
+  font-family: "Unkempt", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.unkempt-bold {
+  font-family: "Unkempt", cursive;
+  font-weight: 700;
+  font-style: normal;
+}
+
+:root {
+    --theme-primary: rgb(41,126,201);
+    --theme-background: azure;
+    --theme-accent: #ffffff;
+    --font: "Unkempt-bold", cursive;
+}
 
 body {
     margin: 0;
+    font-family: var(--font);
 }
 #container{
     width: 100%;
@@ -9,7 +28,7 @@ body {
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    background-color: azure;
+    background-color: var(--theme-background);
     margin: 0;
 }
 #leftSide {
@@ -18,19 +37,19 @@ body {
     width: 40%;
 }
 #UI {
-    color:rgb(41, 126, 201);
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: var(--theme-primary);
+    font-family: var(--font);
     width:fit-content;
     height:fit-content;
 }
 #UI button {
-    background-color: rgb(41, 126, 201);
-    color:white;
+    background-color: var(--theme-primary);
+    color:var(--theme-accent);
     border-style:none;
     width:150px;
     height:50px;
     font-size:16px;
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-family: var(--font);
     border-radius: 16px;
 }
 #chiikawa {
@@ -42,8 +61,8 @@ body {
     height: fit-content;
     display:flex;
     flex-direction: column;
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
-    color: rgb(41, 126, 201);
+    font-family: var(--font);
+    color: var(--theme-primary);
 }
 .upgrade-store{
     width: 100%;
@@ -51,7 +70,7 @@ body {
 }
 .upgrade-store > button {
     color: white;
-    background-color: rgb(41, 126, 201);
+    background-color: var(--theme-primary);
     border-style: none;
     border-radius: 5px;
     min-width: 90px;
@@ -74,8 +93,8 @@ body {
 }
 
 .character-store-item button {
-    color: white;
-    background-color: rgb(41, 126, 201);
+    color: var(--theme-accent);
+    background-color: var(--theme-primary);
     border-style: none;
     border-radius: 5px;
     min-width: 90px;
