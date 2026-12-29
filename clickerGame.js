@@ -11,6 +11,7 @@ let score = 0
 let pointsPerClick = 1 
 let upgradeCost = 10
 
+// information for all characters
 const characters = [
     { 
         src: "Chiikawas/Chii+button.png", 
@@ -18,27 +19,27 @@ const characters = [
         cost: 0, 
         theme: {
             primary: "#f7adbb",
-            background: "#fff5fa",
-            accent: "#ffffff"
-        }
-    },
-    { 
-        src: "Chiikawas/usagi+button.png", 
-        name: "Usagi", 
-        cost: 100,
-        theme: {
-            primary: "#f4d166",
-            background: "#fffae9",
+            background: "#fffbfd",
             accent: "#ffffff"
         }
     },
     { 
         src: "Chiikawas/hachi+button.png", 
         name: "Hachiware", 
-        cost: 250,
+        cost: 100,
         theme: {
             primary: "#64cced",
             background: "#e7f8ff",
+            accent: "#ffffff"
+        }
+    },
+    { 
+        src: "Chiikawas/usagi+button.png", 
+        name: "Usagi", 
+        cost: 250,
+        theme: {
+            primary: "#f4d166",
+            background: "#fffae9",
             accent: "#ffffff"
         }
     }
@@ -47,11 +48,13 @@ const unlockedCharacters = [0]
 let characterIndex = 0
 
 function equipCharacter(index) {
+    // Changes the equiped character
     characterIndex = index
     const character = characters[index]
     chiikawa.src = character.src
     chiikawa.alt = character.name
 
+    // Sets up the color theme
     const root = document.documentElement
     root.style.setProperty("--theme-primary", character.theme.primary)
     root.style.setProperty("--theme-background", character.theme.background)
@@ -59,6 +62,7 @@ function equipCharacter(index) {
     renderCharacterShop()
 }
 
+// creates buttons for purchasing new chiikawas
 function renderCharacterShop() {
     characterShop.replaceChildren()
 
@@ -131,9 +135,9 @@ equipCharacter(0)
 const passiveIncomeDisplay = document.getElementById("passive-income")
 
 const passiveUpgrades = {
-    weeding: {cost: 50, income: 1, owned: 0},
-    ramen: {cost: 150, income: 5, owned: 0},
-    hunting: {cost: 500, income: 25, owned: 0}
+    weeding: {cost: 50, income: .5, owned: 0},
+    ramen: {cost: 150, income: 2.5, owned: 0},
+    hunting: {cost: 500, income: 12.5, owned: 0}
 } 
 function updatePassiveUpgradeCounts() {
     numWeeders.textContent = `Weeders: ${passiveUpgrades.weeding.owned}`
@@ -146,7 +150,7 @@ function getPassiveIncome(){
 }
 function updatePassiveIncome() {
     passiveIncomeDisplay.textContent =
-        `Job income: ${getPassiveIncome()}/sec`
+        `Job income: ${getPassiveIncome()*2}/sec`
     
 }
 
@@ -180,4 +184,4 @@ setInterval(function () {
         score += income
         updateScore()
     }
-}, 1000)
+}, 500)
