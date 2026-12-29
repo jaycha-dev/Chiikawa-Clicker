@@ -6,6 +6,7 @@ const characterShop = document.getElementById("unlock-chiikawa")
 const numWeeders = document.getElementById("numWeeders")
 const numChefs = document.getElementById("numChefs")
 const numHunters = document.getElementById("numHunters")
+const SAVE_KEY = "chiikawa-clicker-save"
 
 let score = 0
 let pointsPerClick = 1 
@@ -46,6 +47,76 @@ const characters = [
 ]
 const unlockedCharacters = [0]
 let characterIndex = 0
+
+function isNonNegativeNumber(value) {
+    return typeof value === "number" && Number.isFinite(value) && value >= 0
+}
+
+function saveGame() {
+    const saveData = {
+        score,
+        pointsPerClick,
+        upgradeCost,
+        unlockedCharacters,
+        characterIndex,
+        passiveUpgrades
+    }
+
+    localStorage.setItem(SAVE_KEY, JSON.stringify(saveData))
+}
+
+function loadGame() {
+    const saved = localStorage.getItem(SAVE_KEY)
+    if (!saved) {
+        return
+    }
+
+    try {
+        const saveData = JSON.parse(saved)
+
+        if (isNonNegativeNumber(saveData.score)) {
+            score = saveData.score
+        }
+        if (isNonNegativeNumber(saveData.pointsPerClick) && saveData.pointsPerClick >= 1) {
+            pointsPerClick = saveData.pointsPerClick
+        }
+        if (isNonNegativeNumber(saveData.upgradeCost) && saveData.upgradeCost >= 10) {
+            upgradeCost = saveData.upgradeCost
+        }
+
+        if (Array.isArray(saveData.unlockedCharacters)) {
+            const validCharacters = saveData.unlockedCharacters.filter(
+                index => Number.isInteger(index) && index >= 0 && index < characters.length
+            )
+            if (validCharacters.includes(0)) {
+                unlockedCharacters.splice(0, unlockedCharacters.length, ...new Set(validCharacters))
+            }
+        }
+
+        if (
+            Number.isInteger(saveData.characterIndex)
+            && unlockedCharacters.includes(saveData.characterIndex)
+        ) {
+            characterIndex = saveData.characterIndex
+        }
+
+        Object.entries(passiveUpgrades).forEach(([name, upgrade]) => {
+            const savedUpgrade = saveData.passiveUpgrades?.[name]
+            if (!savedUpgrade) {
+                return
+            }
+
+            if (isNonNegativeNumber(savedUpgrade.cost)) {
+                upgrade.cost = savedUpgrade.cost
+            }
+            if (isNonNegativeNumber(savedUpgrade.owned)) {
+                upgrade.owned = savedUpgrade.owned
+            }
+        })
+    } catch (error) {
+        console.warn("Could not load the saved game.", error)
+    }
+}
 
 function equipCharacter(index) {
     // Changes the equiped character
@@ -183,5 +254,26 @@ setInterval(function () {
     if (income > 0) {
         score += income
         updateScore()
+        saveGame()
     }
 }, 500)
+
+// loading data and seting up website
+loadGame()
+updateScore()
+updatePointsPerClick()
+upgradeButton.textContent = `Upgrade (${upgradeCost})`
+equipCharacter(characterIndex)
+updatePassiveUpgradeCounts()
+updatePassiveIncome()
+document.querySelectorAll(".buy-upgrade").forEach(button => {
+    const upgrade = passiveUpgrades[button.dataset.upgrade]
+    button.textContent = `Buy (${upgrade.cost})`
+})
+
+window.addEventListener("beforeunload", saveGame)
+document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") {
+        saveGame()
+    }
+})
